@@ -20,7 +20,7 @@
 
 ## 🚀 O que torna o VibeHKTask Host diferente do Vibepollo padrão?
 
-Enquanto o **Vibepollo** (e o **Sunshine**) atuam apenas como servidor de captura e transmissão de vídeo/áudio, o **VibeHKTask Host** adiciona uma camada completa de **orquestração inteligente do Windows**, **blindagem de display virtual**, **continuidade entre dispositivos** e **controle remoto de sistema** projetada especificamente para o aplicativo [VibeHKTask](https://github.com/Thiefxhunter/VibeHKTask).
+Enquanto o **Vibepollo** (e o **Sunshine**) atuam apenas como servidor de captura e transmissão de vídeo/áudio, o **VibeHKTask Host** adiciona uma camada completa de **orquestração inteligente do Windows**, **blindagem de display virtual**, **continuidade entre dispositivos** e **controle remoto de sistema** projetada especificamente para o aplicativo [VibeHKTask](https://github.com/Thiefxhunter/VibeHKTask-Releases).
 
 | Recurso | Vibepollo Padrão | VibeHKTask Host |
 | :--- | :---: | :---: |
@@ -97,5 +97,5 @@ O **VibeHKTask Host** só é possível graças ao trabalho incrível da comunida
 ---
 
 <p align="center">
-  Desenvolvido para rodar em conjunto com o app <a href="https://github.com/Thiefxhunter/VibeHKTask"><strong>VibeHKTask</strong></a>
+  Desenvolvido para rodar em conjunto com o app <a href="https://github.com/Thiefxhunter/VibeHKTask-Releases"><strong>VibeHKTask</strong></a>
 </p>
