@@ -1,0 +1,46 @@
+# Changelog — VibeHKTask Host
+
+> 🌐 **Idioma / Language:** [Português (BR)](CHANGELOG.md) · [English](CHANGELOG.en.md) · **Español**
+
+## [v0.0.3] — 2026-12-20
+
+Actualización enfocada en una experiencia **zero-config** desde el primer inicio: **VibeHKTask Host** ahora aprovisiona automáticamente las credenciales de **Vibepollo** durante el asistente de configuración inicial, detecta el hardware del equipo para optimizar el streaming y añade soporte completo multilenguaje (**Español**, **English** y **Português**).
+
+### ✨ Novedades y Mejoras
+
+- **Aprovisionamiento Automático de Credenciales en Vibepollo**:
+  - Al completar el Setup Wizard (`/api/setup/complete`) o iniciar sesión (`/api/auth/login`), el Host espera a que el daemon de Vibepollo responda (`WaitForVibepolloReady`), crea automáticamente la cuenta inicial vía `POST /api/password` (`X-VibeHKTask-Bridge`) con las **mismas credenciales de VibeHKTask** si aún no existe usuario, y genera el `apiToken` en `stream_config.json`.
+  - El usuario puede empezar a transmitir de inmediato sin necesidad de abrir `https://127.0.0.1:47990`.
+- **Detección de Hardware y Auto-Optimización (`DetectAndOptimizeEnvironment`)**:
+  - En el primer inicio (controlado por `data\vibepollo_env_tuned.json` para respetar futuros ajustes manuales), detecta GPU/VRAM (`Win32_VideoController` + `nvidia-smi`), CPU (`Win32_Processor`), RAM y `Steam Streaming Speakers`.
+  - Optimiza automáticamente `vibepollo\config\sunshine.conf` según el hardware detectado:
+    - **NVIDIA**: `encoder = nvenc`, `nvenc_preset` (`4` para RTX 30/40/50 o >= 8 GB VRAM; `3` para GPUs más modestas), `nvenc_latency_over_power = enabled` y `hevc_mode = 3` cuando es compatible.
+    - **AMD**: `encoder = amdvce`, `amd_usage = ultralowlatency`, `amd_rc = vbr_latency` y `hevc_mode = 3`.
+    - **Intel**: `encoder = quicksync`, `qsv_preset = medium` y `hevc_mode = 3`.
+    - **CPU / Audio**: `min_threads` ajustado entre 2 y 4 según los núcleos lógicos y `virtual_sink = Steam Streaming Speakers` cuando está disponible.
+  - Expone `environmentProfile` en `GET /api/stream/status` y reinicia el daemon suavemente si `sunshine.conf` fue actualizado.
+- **Localización Completa (`PT-BR` / `EN` / `ES`)**:
+  - Detección automática según el idioma de Windows/navegador con selector manual en la **primera pantalla del Setup Wizard**, en el **Instalador de Windows**, en el **menú de la Bandeja del sistema** y en los **Ajustes de la Web UI**.
+- **Compilaciones Release y Dev**:
+  - Versionado unificado `v0.0.3` con artefactos **Release** y **Dev** (`-Dev.exe` + `.pdb`).
+
+### 📦 Artefactos de la Release
+
+- `VibeHKTaskHost-Setup.exe` — Instalador Release (Host + Bandeja + Servicio + Vibepollo preconfigurado).
+- `VibeHKTaskHost.exe` — Binario standalone Release del Host.
+- `VibeHKTaskHost-Setup-Dev.exe` — Instalador Dev (con símbolos PDB/DEBUG para diagnóstico).
+- `VibeHKTaskHost-Dev.exe` — Binario standalone Dev del Host (con símbolos PDB/DEBUG).
+- `vibepollo.zip` — Paquete del motor Vibepollo.
+
+---
+
+## [v0.0.2] — 2026-12-19
+
+- **Portapapeles Bidireccional Completo (`/api/clipboard`)**: `GET` (con `?sinceSeq`) y `POST` con soporte para archivos de hasta 25 MB, imágenes PNG de hasta 10 MB y texto UTF-8 de hasta 2 MB en hilo STA dedicado con `Cache-Control: no-store`.
+- **Fiabilidad del Instalador Always-On (`install_hktask_host.ps1`)**: Resuelve conflictos de puertos (`8765`/`8766`) deteniendo instancias heredadas `HKTaskHost`.
+
+---
+
+## [v0.0.1] — 2026-12-17
+
+- Primera versión estable de **VibeHKTask Host** con pantalla virtual `SudoVDA` blindada (`EnforceVirtualDisplayExclusive`), handoff fluido entre dispositivos (`resume_if_running`), input privilegiado `Winlogon`/`SendSAS`, ratón a 120 Hz+ (`MOUSEEVENTF_MOVE_NOCOALESCE`), HDR 10-bit PQ + RTX HDR en vivo, telemetría en tiempo real, control multimedia SMTC/CoreAudio y Live Terminal remota.

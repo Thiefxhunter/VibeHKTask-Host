@@ -2,6 +2,13 @@
   <img src="docs/banner.jpg" alt="VibeHKTask Host Banner" width="100%" />
 </p>
 
+<p align="center">
+  <strong>🌐 Idioma / Language:</strong>
+  <a href="README.md"><strong>Português (BR)</strong></a> ·
+  <a href="README.en.md">English</a> ·
+  <a href="README.es.md">Español</a>
+</p>
+
 <h1 align="center">VibeHKTask Host</h1>
 
 <p align="center">
@@ -9,7 +16,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-0.0.1-00d4ff?style=flat-square" alt="Version 0.0.1" />
+  <img src="https://img.shields.io/badge/Version-0.0.3-00d4ff?style=flat-square" alt="Version 0.0.3" />
   <img src="https://img.shields.io/badge/Platforms-Windows%2010%20%7C%20Windows%2011%20x64-blue?style=flat-square" alt="Windows 10 | Windows 11 x64" />
   <img src="https://img.shields.io/badge/Runtime-.NET%20Framework%204.x-7c3aed?style=flat-square" alt=".NET Framework 4.x" />
   <img src="https://img.shields.io/badge/Streaming-Vibepollo%20%2B%20SudoVDA%20%2B%20RTX%20HDR-10b981?style=flat-square" alt="Vibepollo + SudoVDA + RTX HDR" />
@@ -24,6 +31,9 @@ Enquanto o **Vibepollo** (e o **Sunshine**) atuam apenas como servidor de captur
 
 | Recurso | Vibepollo Padrão | VibeHKTask Host |
 | :--- | :---: | :---: |
+| **Setup Zero-Config (auto-provisionamento Vibepollo + auto-otimização de GPU/CPU)** | ❌ | ✅ |
+| **Multilíngue Automático (`PT-BR` / `EN` / `ES`) no Instalador, Tray & Web UI** | ⚠️ | ✅ |
+| **Clipboard Bidirecional Completo (`/api/clipboard`: arquivos, imagens e texto)** | ❌ | ✅ |
 | **Desligamento blindado de monitores físicos** (`SetDisplayConfig` + watchdog anti-hotplug) | ❌ | ✅ |
 | **Troca suave entre iPhone / iPad / Mac sem fechar o jogo** (reconfigura resolução/FPS/HDR ao vivo) | ❌ | ✅ |
 | **Realocação automática de janelas** para o display virtual (`EnsureAppWindowOnPrimaryDisplay`) | ❌ | ✅ |
@@ -67,8 +77,9 @@ Enquanto o **Vibepollo** (e o **Sunshine**) atuam apenas como servidor de captur
 
 Acesse a página de [**Releases**](https://github.com/Thiefxhunter/VibeHKTask-Host/releases) para baixar:
 
-- **`VibeHKTaskHost-Setup.exe`** — Instalador completo (instala o Host Always-On na bandeja do sistema, tarefa agendada privilegiada e o motor Vibepollo pré-configurado).
-- **`VibeHKTaskHost.exe`** — Executável standalone do Host.
+- **`VibeHKTaskHost-Setup.exe`** — Instalador completo Release (instala o Host Always-On na bandeja do sistema, tarefa agendada privilegiada e o motor Vibepollo pré-configurado).
+- **`VibeHKTaskHost.exe`** — Executável standalone Release do Host.
+- **`VibeHKTaskHost-Setup-Dev.exe`** / **`VibeHKTaskHost-Dev.exe`** — Builds Dev com símbolos de depuração (`DEBUG` / `.pdb`) para diagnóstico avançado.
 - **`vibepollo.zip`** — Pacote do motor Vibepollo customizado.
 
 ---

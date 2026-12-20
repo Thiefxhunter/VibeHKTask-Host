@@ -1,5 +1,39 @@
 # Changelog — VibeHKTask Host
 
+> 🌐 **Idioma / Language:** **Português (BR)** · [English](CHANGELOG.en.md) · [Español](CHANGELOG.es.md)
+
+## [v0.0.3] — 2026-12-20
+
+Atualização focada em experiência **zero-config** no primeiro uso: o **VibeHKTask Host** passa a provisionar automaticamente as credenciais do **Vibepollo** durante o Setup Wizard e a detectar o hardware da máquina para otimizar o streaming sem que o usuário precise abrir a Web UI do Vibepollo.
+
+### ✨ Novidades & Melhorias
+
+- **Auto-Provisionamento de Credenciais no Setup Inicial**:
+  - Ao concluir o Setup Wizard (`/api/setup/complete`) ou efetuar login (`/api/auth/login`), o Host aguarda o daemon do Vibepollo subir (`WaitForVibepolloReady`), cria automaticamente a conta inicial via `POST /api/password` (`X-VibeHKTask-Bridge`) com as **mesmas credenciais do VibeHKTask** caso ainda não exista usuário configurado, e gera o `apiToken` em `stream_config.json`.
+  - O usuário final sai usando o streaming imediatamente sem precisar acessar `https://127.0.0.1:47990`.
+- **Detecção de Ambiente & Auto-Otimização de Hardware (`DetectAndOptimizeEnvironment`)**:
+  - Na primeira inicialização (controlada por `data\vibepollo_env_tuned.json` para preservar ajustes manuais futuros), detecta GPU/VRAM (`Win32_VideoController` + `nvidia-smi`), CPU (`Win32_Processor`), RAM e `Steam Streaming Speakers`.
+  - Otimiza automaticamente o `vibepollo\config\sunshine.conf` para o cenário detectado:
+    - **NVIDIA**: `encoder = nvenc`, `nvenc_preset` (`4` para RTX 30/40/50 ou >= 8 GB VRAM; `3` para GPUs mais modestas), `nvenc_latency_over_power = enabled` e `hevc_mode = 3` quando suportado.
+    - **AMD**: `encoder = amdvce`, `amd_usage = ultralowlatency`, `amd_rc = vbr_latency` e `hevc_mode = 3`.
+    - **Intel**: `encoder = quicksync`, `qsv_preset = medium` e `hevc_mode = 3`.
+    - **CPU / Áudio**: `min_threads` ajustado entre 2 e 4 conforme núcleos lógicos e `virtual_sink = Steam Streaming Speakers` quando detectado.
+  - Expõe `environmentProfile` em `GET /api/stream/status` e reinicia o daemon suavemente caso o `sunshine.conf` seja atualizado.
+- **Setup Wizard Guiado & Builds Release + Dev**:
+  - Interface de setup atualizada (`WebUiRenderer.cs`) informando o provisionamento automático e a otimização de hardware.
+  - **Localização Completa (`PT-BR` / `EN` / `ES`)**: detecção automática pelo idioma do sistema/navegador com seletor de override na primeira tela do Setup Wizard, no Instalador Windows, no menu da Bandeja e nos Ajustes da Web UI.
+  - Versionamento atualizado para `v0.0.3` com artefatos **Release** e **Dev** (`VibeHKTaskHost-Setup-Dev.exe` / `VibeHKTaskHost-Dev.exe`).
+
+### 📦 Artefatos da Release
+
+- `VibeHKTaskHost-Setup.exe` — Instalador Release (Host + Tray + Serviço + Vibepollo pré-configurado).
+- `VibeHKTaskHost.exe` — Binário standalone Release do Host.
+- `VibeHKTaskHost-Setup-Dev.exe` — Instalador Dev (com símbolos PDB/DEBUG habilitados para diagnóstico).
+- `VibeHKTaskHost-Dev.exe` — Binário standalone Dev do Host (com símbolos PDB/DEBUG).
+- `vibepollo.zip` — Pacote do motor Vibepollo.
+
+---
+
 ## [v0.0.2] — 2026-12-19
 
 Atualização focada em transferência bidirecional de área de transferência entre dispositivos Apple e Windows, confiabilidade do instalador Always-On e correção de conflito de instâncias.
