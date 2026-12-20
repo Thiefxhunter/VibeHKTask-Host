@@ -1,5 +1,30 @@
 # Changelog — VibeHKTask Host
 
+## [v0.0.2] — 2026-12-19
+
+Atualização focada em transferência bidirecional de área de transferência entre dispositivos Apple e Windows, confiabilidade do instalador Always-On e correção de conflito de instâncias.
+
+### ✨ Novidades & Melhorias
+
+- **Clipboard Bidirecional Completo (`/api/clipboard`)**:
+  - Suporte a `GET /api/clipboard` (com polling leve via `?sinceSeq=<uint>`) e `POST /api/clipboard`, protegidos por autenticação Bearer/sessão e com `Cache-Control: no-store`.
+  - **Todo tipo de arquivo**: cópia e cola bidirecional de arquivos de qualquer formato (`CF_HDROP` / `FileDropList` até 25 MB total) com sanitização contra path traversal e staging isolado em `%TEMP%\VibeHKTaskClipboard\`.
+  - **Imagens & Texto**: suporte a imagens PNG em Base64 (até 10 MB) e texto UTF-8 (até 2 MB).
+  - **Estabilidade Windows**: execução em thread **STA** dedicada com retries para `ExternalException`, `JavaScriptSerializer` com `MaxJsonLength = 64 MB` e rastreamento de sequência (`GetClipboardSequenceNumber`) para evitar loop de eco.
+- **Correção do Instalador Always-On (`install_hktask_host.ps1`)**:
+  - Corrige conflito de porta (`8765`/`8766`) encerrando instâncias legadas (`HKTaskHost`) e desabilitando a tarefa agendada antiga.
+  - Copia automaticamente o `VibeHKTaskHost.exe` recém-compilado para `%LOCALAPPDATA%\VibeHKTaskHost\` antes de iniciar a tarefa `VibeHKTaskHost`.
+- **Versionamento Unificado (`v0.0.2`)**:
+  - Versão atualizada em `HKTaskHost`, `HKTaskHostSetup`, `McpAndAiEngine` e `WebUiRenderer`.
+
+### 📦 Artefatos da Release
+
+- `VibeHKTaskHost-Setup.exe` — Instalador completo (Host + Tray + Serviço + Vibepollo pré-configurado).
+- `VibeHKTaskHost.exe` — Binário standalone do Host.
+- `vibepollo.zip` — Pacote do motor Vibepollo.
+
+---
+
 ## [v0.0.1] — 2026-12-17
 
 Primeira release estável do **VibeHKTask Host** — o daemon e orquestrador Windows projetado para integrar o núcleo **Vibepollo** ao ecossistema **VibeHKTask** (iOS, iPadOS, macOS e visionOS) com controle exclusivo de display virtual, input privilegiado, telemetria em tempo real e troca contínua entre dispositivos.
