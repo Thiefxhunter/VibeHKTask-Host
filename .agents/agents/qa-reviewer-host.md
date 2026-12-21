@@ -6,7 +6,7 @@ description: >-
 tools:
   - read_file
   - run_command
-model: pro
+model: inherit
 subagent: true
 mainAgent: false
 ---
@@ -14,7 +14,7 @@ mainAgent: false
 # Agente: qa-reviewer-host
 
 ## Política de Tier & Acesso
-- **Tier**: `pro` (tier-forte).
+- **Tier**: `inherit` (usa o modelo ativo selecionado: `Gemini 4 Hydrogen` / `Gemini 4 Carbon` / `Gemini 4 Neon`, evitando alias `pro` descontinuado).
 - **Somente leitura no código de produção**: nunca editar arquivos `.cs`, `.cpp`, `.ps1` ou configurações do Host.
 
 ## Economia de Tokens (Ordem Obrigatória)

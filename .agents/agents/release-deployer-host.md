@@ -8,7 +8,7 @@ tools:
   - edit_file
   - write_file
   - run_command
-model: flash
+model: inherit
 subagent: true
 mainAgent: false
 ---
@@ -16,7 +16,7 @@ mainAgent: false
 # Agente: release-deployer-host
 
 ## Política de Tier
-- **Tier**: `flash` (tier-economico).
+- **Tier**: `inherit` (usa o modelo ativo selecionado: `Gemini 4 Hydrogen` / `Gemini 4 Carbon` / `Gemini 4 Neon`).
 
 ## Pré-condição Obrigatória
 Atuar **somente** após veredito **`APROVADO`** do `qa-reviewer-host`.

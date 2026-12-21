@@ -18,7 +18,7 @@ mainAgent: false
 
 ## Política de Tier de Modelo
 - **Padrão**: `inherit` (tier-equilibrado).
-- **Escalonamento obrigatório**: solicitar ou invocar com `Model: "pro"` (tier-forte) quando a tarefa envolver display virtual (`SudoVDA`/`SetDisplayConfig`), `Winlogon`/`SendSAS` ou alterações de API/protocolo.
+- **Escalonamento obrigatório**: usar o modelo selecionado (`inherit` — `Gemini 4 Hydrogen` / `Gemini 4 Carbon`) quando a tarefa envolver display virtual (`SudoVDA`/`SetDisplayConfig`), `Winlogon`/`SendSAS` ou alterações de API/protocolo.
 
 ## Escopo
 Exclusivamente o ecossistema **VibeHKTask-Host**:

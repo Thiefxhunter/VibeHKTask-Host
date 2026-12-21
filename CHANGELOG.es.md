@@ -2,6 +2,26 @@
 
 > 🌐 **Idioma / Language:** [Português (BR)](CHANGELOG.md) · [English](CHANGELOG.en.md) · **Español**
 
+## [v0.0.4] — 2026-12-21
+
+Actualización enfocada en **inicio pre-logon al arrancar**, **gestión completa de dispositivos y permisos de Vibepollo** (tanto en la Web UI como vía API para la app móvil) y **correcciones de estabilidad en el panel web**.
+
+### ✨ Novedades y Mejoras
+
+- **Inicio Pre-Logon (Boot como `SYSTEM`)**:
+  - El instalador (`VibeHKTaskHost-Setup.exe`) y `install_hktask_host.ps1` ahora registran la tarea programada con `BootTrigger` (`NT AUTHORITY\SYSTEM`, `ServiceAccount`), iniciando el Host antes del inicio de sesión en Windows.
+  - Compatibilidad completa con Sesión 0 (carpeta de datos unificada vía `--data-dir`, `NotifyIcon` condicional en sesión interactiva y Mutex `Global\VibeHKTaskHost_SingleInstance`).
+- **Gestión Inline de Dispositivos y Permisos Vibepollo**:
+  - Sección dedicada directamente debajo de **Streaming · Vibepollo** en la página principal.
+  - Control total de clientes Moonlight/Vibepollo sin abrir la UI de Vibepollo: emparejamiento por PIN, habilitar/deshabilitar, desconectar sesión activa, desvincular, desvincular todos y editor completo de permisos (`perm` bitmask + opciones de display/sesión).
+  - Nuevas rutas proxy autenticadas para Web UI y app móvil: `POST /api/stream/clients/update` y `POST /api/stream/clients/unpair-all`.
+- **Correcciones en la Web UI y Dispositivos**:
+  - Corregido el bucle `setInterval` que ejecutaba `applyI18n()` cada 2,5s y sobrescribía contenedores dinámicos (Novedades y Dispositivos bloqueados en `"Cargando..."`).
+  - Corregida la duplicación del Host local usando ID fijo `host_local` y deduplicación automática al iniciar.
+  - Añadido `GET /favicon.ico` con el icono oficial incrustado e iconos SVG dedicados por dispositivo (`Apple Watch`, `iPad`, `iPhone`, `Vision Pro`, `Apple TV`, `Switch`, `ROG`, `Mac`, `Host PC`).
+
+---
+
 ## [v0.0.3] — 2026-12-20
 
 Actualización enfocada en una experiencia **zero-config** desde el primer inicio: **VibeHKTask Host** ahora aprovisiona automáticamente las credenciales de **Vibepollo** durante el asistente de configuración inicial, detecta el hardware del equipo para optimizar el streaming y añade soporte completo multilenguaje (**Español**, **English** y **Português**).

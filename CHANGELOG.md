@@ -2,6 +2,32 @@
 
 > 🌐 **Idioma / Language:** **Português (BR)** · [English](CHANGELOG.en.md) · [Español](CHANGELOG.es.md)
 
+## [v0.0.4] — 2026-12-21
+
+Atualização focada em **acesso pré-logon**, **gerenciamento completo de dispositivos e permissões do Vibepollo** (tanto na Web UI quanto via API para o app mobile) e **correções de estabilidade no painel web**.
+
+### ✨ Novidades & Melhorias
+
+- **Inicialização Pré-Logon (Boot como `SYSTEM`)**:
+  - O instalador (`VibeHKTaskHost-Setup.exe`) e `install_hktask_host.ps1` agora registram a tarefa agendada com `BootTrigger` (`NT AUTHORITY\SYSTEM`, `ServiceAccount`), iniciando o Host automaticamente ao ligar o PC antes mesmo do login no Windows.
+  - Compatibilidade completa com Sessão 0 (pasta de dados unificada via `--data-dir`, `NotifyIcon` condicional em sessão interativa e Mutex `Global\VibeHKTaskHost_SingleInstance`).
+- **Gerenciamento Inline de Dispositivos & Permissões Vibepollo**:
+  - Seção dedicada exibida diretamente abaixo do card **Streaming · Vibepollo** na página principal.
+  - Controle completo de clientes Moonlight/Vibepollo sem abrir a UI do Vibepollo: pareamento por PIN, habilitar/desabilitar, desconectar sessão ativa, desparear, desparear todos e editor completo de permissões (`perm` bitmask de ações/input/operações + `always_use_virtual_display`, `prefer_10bit_sdr`, `allow_sleep`, `allow_client_commands`, `requested_resolution_only`, `display_mode`).
+  - Novas rotas proxy autenticadas para Web UI e app mobile: `POST /api/stream/clients/update` e `POST /api/stream/clients/unpair-all` (contrato atualizado em `Agents-Repo/handoff/host-to-app.json`).
+- **Correções na Web UI & Dispositivos**:
+  - Corrigido o loop `setInterval` que chamava `applyI18n()` a cada 2,5s e sobrescrevia containers dinâmicos (telas de **Novidades** e **Dispositivos** presas em `"Carregando..."`).
+  - Corrigida a duplicação do Host local (`KING-PC (Host)` aparecendo múltiplas vezes por IP/UA diferente) usando ID fixo `host_local` e deduplicação automática na inicialização.
+  - Adicionado `GET /favicon.ico` com o ícone oficial embutido e ícones SVG dedicados por dispositivo (`Apple Watch`, `iPad`, `iPhone`, `Vision Pro`, `Apple TV`, `Switch`, `ROG`, `Mac`, `Host PC`).
+
+### 📦 Artefatos da Release
+
+- `VibeHKTaskHost-Setup.exe` — Instalador Release (Host + Serviço + Vibepollo pré-configurado).
+- `VibeHKTaskHost.exe` — Binário standalone Release do Host.
+- `vibepollo.zip` — Pacote do motor Vibepollo.
+
+---
+
 ## [v0.0.3] — 2026-12-20
 
 Atualização focada em experiência **zero-config** no primeiro uso: o **VibeHKTask Host** passa a provisionar automaticamente as credenciais do **Vibepollo** durante o Setup Wizard e a detectar o hardware da máquina para otimizar o streaming sem que o usuário precise abrir a Web UI do Vibepollo.

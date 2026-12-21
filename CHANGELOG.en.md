@@ -2,6 +2,26 @@
 
 > 🌐 **Idioma / Language:** [Português (BR)](CHANGELOG.md) · **English** · [Español](CHANGELOG.es.md)
 
+## [v0.0.4] — 2026-12-21
+
+Update focused on **pre-logon boot startup**, **full Vibepollo device & permission management** (on both the Web UI and mobile app API), and **Web UI stability fixes**.
+
+### ✨ New & Improved
+
+- **Pre-Logon Startup (Boot as `SYSTEM`)**:
+  - Installer (`VibeHKTaskHost-Setup.exe`) and `install_hktask_host.ps1` now register the scheduled task with `BootTrigger` (`NT AUTHORITY\SYSTEM`, `ServiceAccount`), starting the Host on boot before Windows login.
+  - Full Session 0 compatibility (unified data directory via `--data-dir`, conditional `NotifyIcon` in interactive sessions, and `Global\VibeHKTaskHost_SingleInstance` mutex).
+- **Inline Device & Vibepollo Permission Management**:
+  - Dedicated section displayed directly below the **Streaming · Vibepollo** card on the main dashboard.
+  - Full Moonlight/Vibepollo client control without opening Vibepollo's UI: PIN pairing, enable/disable, disconnect active session, unpair, unpair all, and full permission editor (`perm` bitmask + `always_use_virtual_display`, `prefer_10bit_sdr`, `allow_sleep`, `allow_client_commands`, `requested_resolution_only`, `display_mode`).
+  - Authenticated proxy endpoints for Web UI and mobile app: `POST /api/stream/clients/update` and `POST /api/stream/clients/unpair-all`.
+- **Web UI & Device Fixes**:
+  - Fixed `setInterval` calling `applyI18n()` every 2.5s and overwriting dynamic containers (What's New and Connected Devices stuck on `"Loading..."`).
+  - Fixed duplicate local Host entries using fixed `host_local` ID and automatic startup deduplication.
+  - Added `GET /favicon.ico` with the official embedded icon and dedicated SVG icons per device (`Apple Watch`, `iPad`, `iPhone`, `Vision Pro`, `Apple TV`, `Switch`, `ROG`, `Mac`, `Host PC`).
+
+---
+
 ## [v0.0.3] — 2026-12-20
 
 Update focused on a **zero-config** first-run experience: **VibeHKTask Host** now automatically provisions **Vibepollo** credentials during the Setup Wizard, detects system hardware to optimize streaming settings out of the box, and adds full multi-language support (**English**, **Español**, and **Português**).

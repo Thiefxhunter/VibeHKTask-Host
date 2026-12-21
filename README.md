@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-0.0.3-00d4ff?style=flat-square" alt="Version 0.0.3" />
+  <img src="https://img.shields.io/badge/Version-0.0.4-00d4ff?style=flat-square" alt="Version 0.0.4" />
   <img src="https://img.shields.io/badge/Platforms-Windows%2010%20%7C%20Windows%2011%20x64-blue?style=flat-square" alt="Windows 10 | Windows 11 x64" />
   <img src="https://img.shields.io/badge/Runtime-.NET%20Framework%204.x-7c3aed?style=flat-square" alt=".NET Framework 4.x" />
   <img src="https://img.shields.io/badge/Streaming-Vibepollo%20%2B%20SudoVDA%20%2B%20RTX%20HDR-10b981?style=flat-square" alt="Vibepollo + SudoVDA + RTX HDR" />
@@ -69,7 +69,7 @@ Enquanto o **Vibepollo** (e o **Sunshine**) atuam apenas como servidor de captur
 ### 📊 Telemetria, Mídia e Administração Remota
 - **Telemetria Unificada (`GET /api/telemetry` & `GET /api/stream/status`)**: CPU, GPU, VRAM, temperatura (`gpuTempC`), FPS e status real do jogo ativo (`appRunning` / `appName`) sem cache obsoleto, garantindo que o botão **Retomar Stream** sempre aponte para o aplicativo correto.
 - **Áudio Virtual & Mídia**: Redirecionamento automático para `Steam Streaming Speakers` + controle completo de mídia do Windows (SMTC) e volume por aplicativo (CoreAudio).
-- **Web UI & Live Terminal**: Painel HTTPS local (`https://<host>:8765`) com terminal remoto (`PowerShell` / `CMD`), gerenciamento de dispositivos pareados e central de notificações.
+- **Web UI, Live Terminal & Gerenciamento Completo**: Painel HTTPS local (`https://<host>:8765`) com favicon oficial, terminal remoto (`PowerShell` / `CMD`), inicialização pré-logon (Boot como `SYSTEM`) e gerenciamento inline de clientes/permissões Vibepollo e dispositivos pareados.
 
 ---
 
