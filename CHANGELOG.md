@@ -2,6 +2,26 @@
 
 > 🌐 **Idioma / Language:** **Português (BR)** · [English](CHANGELOG.en.md) · [Español](CHANGELOG.es.md)
 
+## [v0.0.5] — 2026-12-22
+
+Atualização focada em **estabilidade de vídeo no display virtual `SudoVDA`** após desbloqueio do Windows e **bloqueio de estação de trabalho compatível com Sessão 0**.
+
+### 🐛 Correções & Melhorias
+
+- **Display Virtual `SudoVDA` (Tela Preta Pós-Desbloqueio & Vídeo Travado / Só Áudio)**:
+  - Corrigido o problema em que o stream ficava com **tela preta** após desbloquear o Windows ou apresentava **vídeo travado apenas com áudio** durante a transição de sessão/display virtual.
+  - Garantida a reaplicação/restauração consistente da topologia e captura no `SudoVDA` sem quebrar a exclusividade do display virtual (`EnforceVirtualDisplayExclusive`).
+- **Bloqueio de PC em Sessão 0 (`LockActiveWorkStation`)**:
+  - Corrigida a ação de bloqueio da estação de trabalho quando o Host roda como serviço pré-logon em Sessão 0 (`NT AUTHORITY\SYSTEM`): agora `LockActiveWorkStation` identifica a sessão ativa do usuário e executa o bloqueio no contexto correto (em vez de falhar silenciosamente na Sessão 0).
+
+### 📦 Artefatos da Release
+
+- `VibeHKTaskHost-Setup.exe` — Instalador Release (Host + Serviço + Vibepollo pré-configurado).
+- `VibeHKTaskHost.exe` — Binário standalone Release do Host.
+- `vibepollo.zip` — Pacote do motor Vibepollo.
+
+---
+
 ## [v0.0.4] — 2026-12-21
 
 Atualização focada em **acesso pré-logon**, **gerenciamento completo de dispositivos e permissões do Vibepollo** (tanto na Web UI quanto via API para o app mobile) e **correções de estabilidade no painel web**.
