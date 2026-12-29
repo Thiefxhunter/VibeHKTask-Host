@@ -8,8 +8,8 @@
   `c:\Users\thief\iCloudDrive\Apps\VibeHKTask-Host` (`README.md`, `CHANGELOG.md`, `docs/banner.jpg`, `.agents/`)
 - **Código-fonte .NET Host** (.NET Framework 4.x / C# via `csc.exe`, sem `.sln`/`.csproj`):
   `C:\Users\thief\.gemini\antigravity\scratch\hktask-vibepollo\HKTask-Host`
-  - Core: `HKTaskHost.cs`, `StreamingEngine.cs`, `TelemetryEngine.cs`, `MemoryEngine.cs`, `MediaEngine.cs`, `TerminalEngine.cs`, `McpAndAiEngine.cs`, `AuthAndConfigEngine.cs`, `SslManager.cs`, `NetworkDiscoveryEngine.cs`, `NotificationEngine.cs`, `ClipboardEngine.cs`, `WebUiRenderer.cs`, `HKTaskHostSetup.cs`
-  - Saída (`dist\`): `VibeHKTaskHost.exe`, `VibeHKTaskHost-Setup.exe`, `vibepollo.zip`, `vibepollo\sunshine.exe`
+  - Core: `HKTaskHost.cs`, `StreamingEngine.cs`, `TelemetryEngine.cs`, `MemoryEngine.cs`, `MediaEngine.cs`, `TerminalEngine.cs`, `McpAndAiEngine.cs`, `AuthAndConfigEngine.cs`, `SslManager.cs`, `NetworkDiscoveryEngine.cs`, `NotificationEngine.cs`, `ClipboardEngine.cs`, `WebUiRenderer.cs`, `HKTaskHostSetup.cs`, `HKTaskHostUninstall.cs`
+  - Saída (`dist\`): `VibeHKTaskHost.exe`, `VibeHKTaskHost-Uninstall.exe`, `VibeHKTaskHost-Setup.exe`, `vibepollo.zip`, `vibepollo\sunshine.exe`
 - **Motor C++ (Vibepollo / SudoVDA)**:
   `C:\Users\thief\.gemini\antigravity\scratch\hktask-vibepollo\Vibepollo` (`CMakeLists.txt`, `src/`, `tools/sunshinesvc.cpp`)
 - **Handoff Central (Mac ↔ Windows)**:
@@ -30,6 +30,8 @@
   ```
 - **Git em pastas iCloud/Admin** (evitar erro `dubious ownership`):
   Prefixar com `git -c safe.directory=* ...`.
+- **Notebook Remoto (`KING-G15N` via Tailscale/SSH)**:
+  `ssh -o BatchMode=yes -o ConnectTimeout=3 thief@100.87.16.21 "hostname"` (fallback LAN: `192.168.1.23`). Se responder online, validar deploy (`scp` + tarefa `VibeHKTaskHost`) e `/api/health` nele também.
 
 ## Portas & Rotas Fixas
 
@@ -52,6 +54,7 @@
 4. **Vídeo, Áudio & Telemetria**: Preservar HEVC 10-bit PQ (`P010`/Rec.2020), RTX HDR ao vivo, `Steam Streaming Speakers`, SMTC/CoreAudio, Web UI/Live Terminal e leitura sem cache em `/api/telemetry` e `/api/stream/status`.
 5. **Proibido**: Dar push de tag ou publicar release sem aprovação explícita após `qa-reviewer-host` emitir `APROVADO`.
 6. **Aplicação Local Obrigatória**: Sempre executar `install_hktask_host.ps1` após compilar com sucesso para aplicar o build localmente.
+7. **Validação Cruzada no Notebook (`KING-G15N`)**: Sempre que o notebook (`thief@100.87.16.21`) estiver online no Tailscale/SSH, testar/aplicar e validar a nova compilação nele também antes de concluir ou publicar release.
 
 ## Manutenção de Memória (Anti-Retrabalho)
 

@@ -2,6 +2,29 @@
 
 > 🌐 **Idioma / Language:** **Português (BR)** · [English](CHANGELOG.en.md) · [Español](CHANGELOG.es.md)
 
+## [v0.0.8] — 2026-12-28
+
+Atualização consolidando as melhorias da `v0.0.7` com correção definitiva para **acessibilidade em rede (LAN/Tailscale) após ativar SSL**.
+
+### 🐛 Correções & Melhorias
+
+- **Eliminação de Conflito `HTTP.SYS` (`urlacl`) ao Alternar HTTP ↔ HTTPS (`HKTaskHostSetup.cs`)**:
+  - Removida a criação de reservas `netsh http add urlacl` na instalação (desnecessária para o serviço `SYSTEM` e que causava conflito `ERROR_ALREADY_EXISTS` em `https://+:8765/` quando havia reserva `http://+:8765/`).
+  - O instalador agora limpa eventuais reservas `urlacl` residuais (`8765–8775`) durante a instalação.
+- **Fallback Localhost Restrito a `AccessDenied` (`HKTaskHost.cs`)**:
+  - `StartServer()` só ativa o fallback `127.0.0.1:<porta>` quando o erro do `HttpListener` é `ErrorCode == 5` (`AccessDenied`), preservando o `portShift` normal (`+:<porta>`) em caso de conflito de porta e registrando corretamente no log o endereço vinculado.
+- **Melhorias herdadas da `v0.0.7`**:
+  - Registro confiável da tarefa agendada `VibeHKTaskHost` (`SYSTEM`) via `Register-ScheduledTask` (`-EncodedCommand`), `UnhandledException` / `try/catch` no `Main()` gravando erros fatais em `vibehktask_host.log`, desinstalador dedicado `VibeHKTaskHost-Uninstall.exe` integrado ao Windows e instalação dos drivers `SudoVDA` / `Sunshine Virtual Display`.
+
+### 📦 Artefatos da Release
+
+- `VibeHKTaskHost-Setup.exe` — Instalador Release (Host + Desinstalador + Serviço + Drivers + Vibepollo pré-configurado).
+- `VibeHKTaskHost.exe` — Binário standalone Release do Host.
+- `VibeHKTaskHost-Uninstall.exe` — Desinstalador standalone com opção de preservar configurações.
+- `vibepollo.zip` — Pacote do motor Vibepollo.
+
+---
+
 ## [v0.0.7] — 2026-12-28
 
 Atualização crítica corrigindo o erro `Acesso negado` no `HttpListener` (`StartServer()`) em máquinas recém-instaladas.
