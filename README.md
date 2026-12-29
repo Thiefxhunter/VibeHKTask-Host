@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-0.0.4-00d4ff?style=flat-square" alt="Version 0.0.4" />
+  <img src="https://img.shields.io/badge/Version-0.2.0-00d4ff?style=flat-square" alt="Version 0.2.0" />
   <img src="https://img.shields.io/badge/Platforms-Windows%2010%20%7C%20Windows%2011%20x64-blue?style=flat-square" alt="Windows 10 | Windows 11 x64" />
   <img src="https://img.shields.io/badge/Runtime-.NET%20Framework%204.x-7c3aed?style=flat-square" alt=".NET Framework 4.x" />
   <img src="https://img.shields.io/badge/Streaming-Vibepollo%20%2B%20SudoVDA%20%2B%20RTX%20HDR-10b981?style=flat-square" alt="Vibepollo + SudoVDA + RTX HDR" />
@@ -37,7 +37,8 @@ Enquanto o **Vibepollo** (e o **Sunshine**) atuam apenas como servidor de captur
 | **Desligamento blindado de monitores físicos** (`SetDisplayConfig` + watchdog anti-hotplug) | ❌ | ✅ |
 | **Troca suave entre iPhone / iPad / Mac sem fechar o jogo** (reconfigura resolução/FPS/HDR ao vivo) | ❌ | ✅ |
 | **Realocação automática de janelas** para o display virtual (`EnsureAppWindowOnPrimaryDisplay`) | ❌ | ✅ |
-| **Input completo na Tela de Bloqueio (`Winlogon`)** + atalho **`Ctrl+Alt+Del` (`SendSAS`)** | ⚠️ Parcial | ✅ |
+| **Input completo na Tela de Bloqueio (`Winlogon`)** + **`Ctrl+Alt+Del` (`SendSAS`)** + **Desbloqueio por Face ID/Touch ID** | ⚠️ Parcial | ✅ |
+| **Apple Pencil (Normal & Pro) 6-eixos Windows Ink** (Pressão, Tilt Diagonal, Barrel Roll & Hover `0x55000050`) | ❌ | ✅ |
 | **Mouse 120 Hz+ sem coalescência** (`MOUSEEVENTF_MOVE_NOCOALESCE`) + **Drag (`left_down`/`left_up`)** | ❌ | ✅ |
 | **NVIDIA RTX HDR Ao Vivo validado via API** (`/api/stream/rtx_hdr/live`) | ❌ | ✅ |
 | **Telemetria em tempo real** (CPU, GPU, VRAM, Temp, FPS e app ativo sem cache) | ❌ | ✅ |
@@ -57,7 +58,9 @@ Enquanto o **Vibepollo** (e o **Sunshine**) atuam apenas como servidor de captur
 - **Handoff Instantâneo**: Troque do iPad para o Mac (ou iPhone) no meio da partida sem precisar encerrar o jogo.
 - **Refresh Dinâmico no `resume_if_running`**: O Host encerra sessões antigas presas (`DisconnectStaleSessionsIfActive`) e reajusta resolução, taxa de atualização (FPS) e modo HDR do display virtual para o novo dispositivo conectado.
 
-### 🖱️ Input Privilegiado, Tela de Bloqueio e Trackpad 120 Hz
+### 🖱️ Input Privilegiado, Tela de Bloqueio, Biometria e Apple Pencil Pro
+- **Desbloqueio Remoto por Biometria (Face ID / Touch ID)**: Credential Provider v2 nativo (`VibeHKTaskCredProvider.dll`) integrado ao `LogonUI` + autenticação ECDSA P-256 no Secure Enclave do iPhone/iPad + fallback para Windows Hello PIN (`winsta0\Winlogon`).
+- **Apple Pencil (Normal & Pro) em Windows Ink 6-eixos**: Extensão retrocompatível `VIBE_PEN_EXT_PACKET` (`0x55000050`) com pressão (`0..1024`), inclinação diagonal (`tiltX`/`tiltY`), Barrel Roll (`rollAngle`) e hover simultâneos.
 - **Desbloqueio Nativo do Windows**: Mouse, teclado, toques e `Ctrl+Alt+Del` (`SendSAS`) funcionam diretamente na tela de bloqueio (`Winlogon`).
 - **Movimentação Ultra-Fluida**: Injeção de mouse com `MOUSEEVENTF_MOVE_NOCOALESCE` para resposta fiel em 120 Hz+.
 - **Suporte Completo a Arrastar e Soltar**: A rota `POST /api/mouse` suporta `move`, `left`, `right`, `left_down` e `left_up` via `SendInput`, permitindo segurar e arrastar janelas pelo Trackpad Remoto.

@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-0.0.4-00d4ff?style=flat-square" alt="Version 0.0.4" />
+  <img src="https://img.shields.io/badge/Version-0.2.0-00d4ff?style=flat-square" alt="Version 0.2.0" />
   <img src="https://img.shields.io/badge/Platforms-Windows%2010%20%7C%20Windows%2011%20x64-blue?style=flat-square" alt="Windows 10 | Windows 11 x64" />
   <img src="https://img.shields.io/badge/Runtime-.NET%20Framework%204.x-7c3aed?style=flat-square" alt=".NET Framework 4.x" />
   <img src="https://img.shields.io/badge/Streaming-Vibepollo%20%2B%20SudoVDA%20%2B%20RTX%20HDR-10b981?style=flat-square" alt="Vibepollo + SudoVDA + RTX HDR" />
@@ -37,7 +37,8 @@ Mientras **Vibepollo** (y **Sunshine**) funcionan únicamente como servidores de
 | **Apagado blindado de monitores físicos** (`SetDisplayConfig` + watchdog anti-hotplug) | ❌ | ✅ |
 | **Cambio fluido entre iPhone / iPad / Mac sin cerrar el juego** | ❌ | ✅ |
 | **Reubicación automática de ventanas** a la pantalla virtual (`EnsureAppWindowOnPrimaryDisplay`) | ❌ | ✅ |
-| **Input completo en Pantalla de Bloqueo (`Winlogon`)** + **`Ctrl+Alt+Del` (`SendSAS`)** | ⚠️ Parcial | ✅ |
+| **Input completo en Pantalla de Bloqueo (`Winlogon`)** + **`Ctrl+Alt+Del` (`SendSAS`)** + **Desbloqueo Face ID/Touch ID** | ⚠️ Parcial | ✅ |
+| **Apple Pencil (Normal y Pro) Windows Ink 6 ejes** (Presión, Inclinación Diagonal, Barrel Roll y Hover `0x55000050`) | ❌ | ✅ |
 | **Ratón a 120 Hz+ sin coalescencia** (`MOUSEEVENTF_MOVE_NOCOALESCE`) + **Arrastre (`left_down`/`left_up`)** | ❌ | ✅ |
 | **NVIDIA RTX HDR en vivo validado por API** (`/api/stream/rtx_hdr/live`) | ❌ | ✅ |
 | **Telemetría en tiempo real** (CPU, GPU, VRAM, Temp, FPS y app activa sin caché obsoleta) | ❌ | ✅ |

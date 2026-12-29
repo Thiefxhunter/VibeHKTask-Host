@@ -2,6 +2,32 @@
 
 > 🌐 **Idioma / Language:** [Português (BR)](CHANGELOG.md) · [English](CHANGELOG.en.md) · **Español**
 
+## [v0.2.0] — 2026-12-29
+
+Gran actualización con **Desbloqueo Remoto por Biometría (Face ID / Touch ID → Windows)**, **Soporte Completo para Apple Pencil (Normal y Pro) en Windows Ink de 6 ejes** y **Comprobación de Versiones Propia** en Vibepollo.
+
+### ✨ Novedades y Mejoras
+
+- **Desbloqueo Remoto por Biometría Híbrido (`VibeHKTaskCredProvider.dll` + `BiometricUnlockEngine.cs`)**:
+  - **Custom Windows Credential Provider v2 (DLL COM x64)**: Registrado nativamente en `LogonUI.exe` (`CPUS_LOGON` y `CPUS_UNLOCK_WORKSTATION`), recibiendo credenciales mediante Named Pipe exclusivo para `NT AUTHORITY\SYSTEM` (`D:(A;;GA;;;SY)`).
+  - **Autenticación Criptográfica Secure Enclave**: Verificación nativa **ECDSA P-256 SHA-256** (`ECDsaCng`), desafíos de un solo uso (TTL 30s), límite de intentos (bloqueo de 60s tras 5 fallos) y bóveda cifrada (`unlock_vault.dat`) con DPAPI `LocalMachine` + AES-256-CBC + HMAC-SHA256.
+  - **Detección de Pantalla de Bloqueo y Fallback PIN**: Detección precisa de `unlocked`, `locked` y `pre_logon` más fallback automático `--winlogon-pin-helper` en `winsta0\Winlogon` para cuentas con solo Windows Hello PIN.
+  - **Rutas Autenticadas (`Cache-Control: no-store`)**: `GET /api/system/lock-state`, `GET /api/unlock/status`, `POST /api/unlock/enroll`, `POST /api/unlock/revoke`, `POST /api/unlock/challenge`, `POST /api/unlock/verify` y campos `lockState`, `biometricUnlockReady`, `capabilities` en `GET /api/health`.
+- **Protocolo Extendido Apple Pencil Pro (`VIBE_PEN_EXT_PACKET` `0x55000050`)**:
+  - Añadido paquete retrocompatible de 44 bytes en **Vibepollo** (`pen_extended_protocol.h` + `input.cpp` + `platform/windows/input.cpp`), permitiendo enviar simultáneamente presión (`0..1024`), inclinación diagonal (`tiltX`/`tiltY`), **Barrel Roll** (`rollAngle` del Apple Pencil Pro), hover y flags extra a Windows Ink, manteniendo 100% de compatibilidad con `SS_PEN_PACKET` (`0x55000003`).
+- **Actualizador Propio (`Thiefxhunter/VibeHKTask-Host`)**:
+  - Reemplazada la comprobación de versiones de `Nonary/Vibepollo` en C++, CMake (`BUILD_VERSION=0.2.0`) y Web UIs v2/Legacy por `Thiefxhunter/VibeHKTask-Host` (`VibeHKTaskHost-Setup.exe`, `vibepollo.zip`, `VibeHKTaskHost.exe`).
+  - Actualizado `install_hktask_host.ps1` para sincronizar automáticamente `dist\vibepollo\` y `VibeHKTaskCredProvider.dll` en instalaciones locales.
+
+### 📦 Artefactos de la Release
+
+- `VibeHKTaskHost-Setup.exe` — Instalador Release (Host + Desinstalador + Credential Provider COM DLL + Servicio + Drivers + Vibepollo `0.2.0`).
+- `VibeHKTaskHost.exe` — Binario standalone Release del Host.
+- `VibeHKTaskHost-Uninstall.exe` — Desinstalador standalone con limpieza de servicio y registro.
+- `vibepollo.zip` — Paquete del motor Vibepollo (`0.2.0` + `VIBE_PEN_EXT_PACKET`).
+
+---
+
 ## [v0.0.4] — 2026-12-21
 
 Actualización enfocada en **inicio pre-logon al arrancar**, **gestión completa de dispositivos y permisos de Vibepollo** (tanto en la Web UI como vía API para la app móvil) y **correcciones de estabilidad en el panel web**.
