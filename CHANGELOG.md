@@ -2,6 +2,28 @@
 
 > 🌐 **Idioma / Language:** **Português (BR)** · [English](CHANGELOG.en.md) · [Español](CHANGELOG.es.md)
 
+## [v0.0.7] — 2026-12-28
+
+Atualização crítica corrigindo o erro `Acesso negado` no `HttpListener` (`StartServer()`) em máquinas recém-instaladas.
+
+### 🐛 Correções & Melhorias
+
+- **Registro da Tarefa Agendada & `urlacl` no Instalador (`HKTaskHostSetup.cs`)**:
+  - Substituída a importação XML do `schtasks` pelo registro direto via `Register-ScheduledTask` (`-EncodedCommand`), garantindo criação confiável da tarefa `VibeHKTaskHost` (`SYSTEM`) em qualquer idioma do Windows.
+  - Adicionada reserva `netsh http add urlacl` (`http://+:<porta>/` e `https://+:<porta>/` com SDDL universal `D:(A;;GX;;;WD)`) para portas `8765–8775`, eliminando `Acesso negado` mesmo quando executado sem privilégios de Administrador.
+- **Fallback Localhost & Log de Crash na Inicialização (`HKTaskHost.cs`)**:
+  - `StartServer()` agora faz fallback automático para `127.0.0.1:<porta>` se `+:<porta>` retornar `Acesso negado`, evitando que o Host feche na inicialização.
+  - Adicionados `UnhandledException` e `try/catch` em `Main()` gravando erros fatais em `vibehktask_host.log` e exibindo alerta em sessão interativa.
+
+### 📦 Artefatos da Release
+
+- `VibeHKTaskHost-Setup.exe` — Instalador Release (Host + Desinstalador + Serviço + Drivers + Vibepollo pré-configurado).
+- `VibeHKTaskHost.exe` — Binário standalone Release do Host.
+- `VibeHKTaskHost-Uninstall.exe` — Desinstalador standalone com opção de preservar configurações.
+- `vibepollo.zip` — Pacote do motor Vibepollo.
+
+---
+
 ## [v0.0.6] — 2026-12-28
 
 Atualização focada em **experiência de instalação autocontida**, **drivers de display virtual no `Setup.exe`** e **abertura direta do painel web**.
