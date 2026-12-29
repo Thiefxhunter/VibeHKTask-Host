@@ -2,6 +2,34 @@
 
 > 🌐 **Idioma / Language:** **Português (BR)** · [English](CHANGELOG.en.md) · [Español](CHANGELOG.es.md)
 
+## [v0.1.0] — 2026-12-28
+
+Release consolidada e autocontida do **VibeHKTask Host**, pronta para instalação limpa em qualquer PC ou notebook Windows.
+
+### ✨ Novidades & Correções Consolidadas
+
+- **Instalador Autocontido & Drivers Virtuais (`HKTaskHostSetup.cs`)**:
+  - Confiança automática dos certificados `sudovda.cer` e `SunshineVirtualDisplayDriver.cer` (`Root` + `TrustedPublisher`), instalação do `SudoVDA`, `Sunshine Virtual Display Driver` (com fallback direto via `nefconc.exe` + `pnputil.exe`) e driver `vhf-gamepad`.
+  - Criação confiável da tarefa agendada `VibeHKTaskHost` (`SYSTEM`) com gatilhos **`AtStartup` + `AtLogOn`** (`MultipleInstances IgnoreNew`).
+  - Limpeza de reservas `urlacl` conflitantes (`8765–8775`) para alternância HTTP ↔ HTTPS sem bloqueios na LAN/Tailscale.
+  - Ao concluir e clicar em **OK**, o Setup fecha automaticamente e abre o painel de configuração no navegador.
+- **Desinstalador Integrado ao Windows (`VibeHKTaskHost-Uninstall.exe`)**:
+  - Registro oficial em **Aplicativos Instalados** do Windows (`HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\VibeHKTaskHost`).
+  - Opção interativa (e silenciosa `--silent` / `--purge`) para **manter configurações, jogos, certificados SSL e dispositivos pareados** durante a desinstalação.
+- **Inicialização, Display Exclusivo & Painel (`HKTaskHost.cs` + `StreamingEngine.cs`)**:
+  - Ao clicar no atalho com o serviço `SYSTEM` já em execução, o app abre o painel web no navegador padrão em vez de encerrar em silêncio.
+  - `EnsureVirtualDisplayDefaults()` garante `dd_activate_virtual_display = true`, `dd_configuration_option = ensure_only_display`, `dd_display_helper_engine = v2`, `virtual_display_mode = per_client` e `virtual_display_layout = exclusive` em `sunshine.conf`, desligando a tela física automaticamente ao conectar via `"Desktop"` ou jogos.
+  - Incluído `assets/apps.json` no pacote `vibepollo.zip` e removidas todas as referências públicas a `"Trainers"`.
+
+### 📦 Artefatos da Release
+
+- `VibeHKTaskHost-Setup.exe` — Instalador Release (Host + Desinstalador + Serviço + Drivers + Vibepollo pré-configurado).
+- `VibeHKTaskHost.exe` — Binário standalone Release do Host.
+- `VibeHKTaskHost-Uninstall.exe` — Desinstalador standalone com opção de preservar configurações.
+- `vibepollo.zip` — Pacote do motor Vibepollo.
+
+---
+
 ## [v0.0.9] — 2026-12-28
 
 Atualização focada em **desligamento automático da tela física ao conectar via Desktop/Streaming** em máquinas novas e **inicialização automática resiliente** (Boot + Logon).
