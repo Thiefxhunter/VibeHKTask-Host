@@ -2,6 +2,29 @@
 
 > 🌐 **Idioma / Language:** **Português (BR)** · [English](CHANGELOG.en.md) · [Español](CHANGELOG.es.md)
 
+## [v0.0.9] — 2026-12-28
+
+Atualização focada em **desligamento automático da tela física ao conectar via Desktop/Streaming** em máquinas novas e **inicialização automática resiliente** (Boot + Logon).
+
+### 🐛 Correções & Melhorias
+
+- **Display Virtual Exclusivo em Instalações Limpas (`StreamingEngine.cs`)**:
+  - Adicionado `EnsureVirtualDisplayDefaults()` na inicialização do `StreamingEngine`, garantindo automaticamente em `sunshine.conf` (quando ainda não definidos) os parâmetros `dd_activate_virtual_display = true`, `dd_configuration_option = ensure_only_display`, `dd_display_helper_engine = v2`, `virtual_display_mode = per_client` e `virtual_display_layout = exclusive`.
+  - Corrige o cenário em que notebooks/PCs recém-instalados conectavam via `"Desktop"` sem desligar a tela física por falta dessas chaves no `sunshine.conf` inicial.
+- **Inicialização Automática Dupla — Boot + Logon (`HKTaskHostSetup.cs` + `install_hktask_host.ps1`)**:
+  - A tarefa agendada `VibeHKTaskHost` (`SYSTEM`) agora é registrada com gatilhos `AtStartup` e `AtLogOn` (com `MultipleInstances IgnoreNew`), garantindo início automático mesmo quando a Inicialização Rápida (*Fast Startup*) do Windows pula o `BootTrigger`.
+- **Pacote Vibepollo Completo (`assets/apps.json`)**:
+  - Incluído `assets/apps.json` em `vibepollo.zip` e `VibeHKTaskHost-Setup.exe` para inicialização limpa do Vibepollo sem dependência de migração prévia.
+
+### 📦 Artefatos da Release
+
+- `VibeHKTaskHost-Setup.exe` — Instalador Release (Host + Desinstalador + Serviço + Drivers + Vibepollo pré-configurado).
+- `VibeHKTaskHost.exe` — Binário standalone Release do Host.
+- `VibeHKTaskHost-Uninstall.exe` — Desinstalador standalone com opção de preservar configurações.
+- `vibepollo.zip` — Pacote do motor Vibepollo.
+
+---
+
 ## [v0.0.8] — 2026-12-28
 
 Atualização consolidando as melhorias da `v0.0.7` com correção definitiva para **acessibilidade em rede (LAN/Tailscale) após ativar SSL**.
