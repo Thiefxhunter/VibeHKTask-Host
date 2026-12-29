@@ -2,6 +2,27 @@
 
 > 🌐 **Idioma / Language:** **Português (BR)** · [English](CHANGELOG.en.md) · [Español](CHANGELOG.es.md)
 
+## [v0.1.1] — 2026-12-28
+
+Correção definitiva das **travadas periódicas no streaming** (em especial em notebooks e instalações limpas com Windows 11 23H2+/26H2).
+
+### 🐛 Correções & Melhorias
+
+- **Correção de Loop de Reinicialização no WGC Direct Encoder (`Vibepollo/display_wgc.cpp` + `display.h`)**:
+  - Corrigido o bug em que `display_wgc_ipc_vram_t::snapshot_direct()` não marcava o frame inicial como produzido, mantendo `!_last_cached_frame == true` e disparando `WGC produced no initial frame after 1000ms (desktop transition); requesting capture reinit` a cada ~2,5s quando a tela ficava parada — recriando captura e encoder `hevc_nvenc` continuamente.
+  - Adicionado `_has_produced_frame` nos caminhos de cópia e direto do `WGC`.
+- **Defaults de Captura Direta & Baixa Latência (`StreamingEngine.cs`)**:
+  - `EnsureVirtualDisplayDefaults()` e `DetectAndOptimizeEnvironment()` agora aplicam `capture = ddx`, `dd_use_sunshine_virtual_display_driver = true`, `lan_encryption_mode = 0`, `fec_percentage = 20`, `nvenc_twopass = disabled`, `nvenc_spatial_aq = disabled` e `nvenc_realtime_hags = enabled` quando ausentes em `sunshine.conf`, preservando customizações existentes.
+
+### 📦 Artefatos da Release
+
+- `VibeHKTaskHost-Setup.exe` — Instalador Release (Host + Desinstalador + Serviço + Drivers + Vibepollo atualizado).
+- `VibeHKTaskHost.exe` — Binário standalone Release do Host.
+- `VibeHKTaskHost-Uninstall.exe` — Desinstalador standalone com opção de preservar configurações.
+- `vibepollo.zip` — Pacote do motor Vibepollo com `sunshine.exe` corrigido.
+
+---
+
 ## [v0.1.0] — 2026-12-28
 
 Release consolidada e autocontida do **VibeHKTask Host**, pronta para instalação limpa em qualquer PC ou notebook Windows.
