@@ -2,6 +2,29 @@
 
 > 🌐 **Idioma / Language:** **Português (BR)** · [English](CHANGELOG.en.md) · [Español](CHANGELOG.es.md)
 
+## [v0.0.6] — 2026-12-28
+
+Atualização focada em **experiência de instalação autocontida**, **drivers de display virtual no `Setup.exe`** e **abertura direta do painel web**.
+
+### 🐛 Correções & Melhorias
+
+- **Abertura do App Quando Serviço `SYSTEM` Já Está Rodando (`HKTaskHost.cs`)**:
+  - Corrigido o comportamento em que clicar no atalho `VibeHKTask Host` ou executar `VibeHKTaskHost.exe` abria e fechava imediatamente em silêncio devido ao mutex global (`Global\VibeHKTaskHost_SingleInstance`) já estar ocupado pela tarefa Always-On (`SYSTEM`).
+  - Agora, ao detectar a instância em execução, o executável consulta a porta/protocolo ativos (`/api/health`) e abre automaticamente o painel web no navegador padrão.
+- **Setup Autocontido, Drivers Virtuais & Desinstalador Integrado ao Windows (`HKTaskHostSetup.cs` + `HKTaskHostUninstall.cs`)**:
+  - Adicionada ao `VibeHKTaskHost-Setup.exe` a instalação automática dos drivers de display virtual **`SudoVDA`** (`drivers\sudovda\install.ps1` + chaves `HKLM\SOFTWARE\SudoMaker\SudoVDA`) e **`Sunshine Virtual Display`** (`drivers\sunshine\install.ps1` + camada Vulkan HDR) em modo `-InstallerBestEffort`, além do driver `vhf-gamepad`.
+  - Ao concluir a instalação e clicar em **OK**, o instalador fecha automaticamente a janela do Setup e abre o navegador diretamente na URL do painel de configuração.
+  - Gerado o binário dedicado **`VibeHKTaskHost-Uninstall.exe`** e registrado o app em **Aplicativos Instalados** do Windows (`HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\VibeHKTaskHost`), com opção de **manter configurações, jogos, certificados SSL e dispositivos pareados** durante a desinstalação.
+
+### 📦 Artefatos da Release
+
+- `VibeHKTaskHost-Setup.exe` — Instalador Release (Host + Desinstalador + Serviço + Drivers + Vibepollo pré-configurado).
+- `VibeHKTaskHost.exe` — Binário standalone Release do Host.
+- `VibeHKTaskHost-Uninstall.exe` — Desinstalador standalone com opção de preservar configurações.
+- `vibepollo.zip` — Pacote do motor Vibepollo.
+
+---
+
 ## [v0.0.5] — 2026-12-22
 
 Atualização focada em **estabilidade de vídeo no display virtual `SudoVDA`** após desbloqueio do Windows e **bloqueio de estação de trabalho compatível com Sessão 0**.
